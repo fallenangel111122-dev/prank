@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>رسالة خاصة</title>
+
+<style>
+body{
+margin:0;
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+font-family:Arial;
+overflow:hidden;
+color:white;
+}
+
+#envelope{
+font-size:120px;
+cursor:pointer;
+transition:.3s;
+}
+
+#envelope:hover{
+transform:scale(1.1);
+}
+
+#message{
+display:none;
+text-align:center;
+font-size:20px;
+background:rgba(255,255,255,0.1);
+padding:20px 30px;
+border-radius:20px;
+backdrop-filter:blur(10px);
+}
+
+#final{
+display:none;
+font-size:60px;
+font-weight:bold;
+color:#ff2e63;
+text-shadow:0 0 20px red;
+}
+
+.emoji{
+position:absolute;
+font-size:30px;
+animation:fall 3s linear forwards;
+}
+
+@keyframes fall{
+0%{transform:translateY(-100px) rotate(0)}
+100%{transform:translateY(100vh) rotate(360deg)}
+}
+</style>
+</head>
+
+<body>
+
+<div id="envelope">✉️</div>
+
+<div id="message">
+مرحبا مني لك ايا تكن المهم عليك قراءة هذه الرسالة<br>
+اضغط مرتين لقراءة الرسالة
+</div>
+
+<div id="final">كسمكك</div>
+
+<script>
+let envelope = document.getElementById("envelope");
+let message = document.getElementById("message");
+let final = document.getElementById("final");
+
+let opened=false;
+
+envelope.onclick=()=>{
+if(opened) return;
+opened=true;
+
+envelope.style.display="none";
+message.style.display="block";
+
+playAhSound();
+}
+
+message.ondblclick=()=>{
+message.style.display="none";
+final.style.display="block";
+
+emojiRain();
+speakInsult();
+}
+
+// صوت آه
+function playAhSound(){
+let audio = new Audio("https://www.myinstants.com/media/sounds/anime-ahh.mp3");
+audio.play();
+}
+
+// صوت الكلام
+function speakInsult(){
+let speech = new SpeechSynthesisUtterance("bitch your mother");
+speech.lang="en-US";
+speech.pitch=0.8;
+speech.rate=0.9;
+speechSynthesis.speak(speech);
+}
+
+// ايموجي تتساقط
+function emojiRain(){
+let emojis=["😂","💀","🔥","😈","🤣","😹","🤡"];
+
+for(let i=0;i<40;i++){
+let e=document.createElement("div");
+e.className="emoji";
+e.innerText=emojis[Math.floor(Math.random()*emojis.length)];
+e.style.left=Math.random()*100+"vw";
+e.style.animationDuration=(Math.random()*2+2)+"s";
+document.body.appendChild(e);
+
+setTimeout(()=>e.remove(),3000);
+}
+}
+</script>
+
+</body>
+</html>
